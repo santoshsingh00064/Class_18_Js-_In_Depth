@@ -1,23 +1,20 @@
-/*
 function prepareBiryani(callback) {
     setTimeout(() => {
-        console.log("step 1: Buy chicken and clean it");
+        console.log("Step 1: Buy chicken and clean it");
         callback()
     }, 2000)
-
 }
 
 function prepareMasala(callback) {
     setTimeout(() => {
-        console.log("step 2: Prepare masala for the chicken");
+        console.log("Step 2: Prepare masala for the chicken");
         callback()
     }, 3000)
 
 }
-
 function cookRice(callback) {
     setTimeout(() => {
-        console.log("step 3: Cooking the rice");
+        console.log("Step 3: Cooking the rice")
         callback()
     }, 5000)
 
@@ -25,85 +22,33 @@ function cookRice(callback) {
 
 function cooker(callback) {
     setTimeout(() => {
-        console.log("step 4: Put all the masala, chicken and rice");
+        console.log("Step 4: put all the massala, chicken and rice");
         callback()
     }, 6000)
 
 }
 
+
 function waitforsometimetocook(callback) {
     setTimeout(() => {
-        console.log("step 5: Leave it for sometime to cook property");
+        console.log("Step 5: leave it for sometime to cook properly ");
         callback()
     }, 7000)
 
 }
-
 function biryaniDone(callback) {
     setTimeout(() => {
-        console.log("step 6: Yummy biryani is done");
+        console.log("Step 6: Yummy briyani is done ");
         callback()
     }, 8000)
 
 }
 
-function serve(callback) {
+function serve() {
     setTimeout(() => {
-        console.log("step 7: serve the biryani");
-        callback()
+        console.log("Step 7: serve the biryani ");
     }, 1000)
 
-}
-
-
-prepareBiryani(() => {
-    prepareMasala(() => {
-        cookRice(() => {
-            waitforsometimetocook(() => {
-                biryaniDone(() => {
-                    serve()
-                })
-            })
-        })
-    })
-
-})
-*/
-//we are doing nested callback, multiple callbacks 
-
-
-//Practice self
-function prepareBiryani(callback) {
-    setTimeout(() => {
-        console.log("step1: Buy chicken and clean chicken");
-        callback()
-    },2000);
-}
-
-function prepareMasala(callback) {
-    setTimeout(() => {
-        console.log("step2: Prepare masala for the chicken");
-        callback()
-    },3000);
-}
-
-function cookRice(callback) {
-    setTimeout(() => {
-        console.log("step3: Cooking the rice");
-        callback()
-    },4000);
-}
-function cooker(callback) {
-    setTimeout(() => {
-        console.log("step4: Put all the masala, chicken and rice");
-        callback()
-    },6000);
-}
-function waitforsometimetocook(callback) {
-    setTimeout(() => {
-        console.log("step5: Leave it for sometime to cook property");
-        callback()
-    },7000);
 }
 
 prepareBiryani(() => {
@@ -111,12 +56,15 @@ prepareBiryani(() => {
         cookRice(() => {
             cooker(() => {
                 waitforsometimetocook(() => {
-
+                    biryaniDone(() => {
+                        serve()
+                    })
                 })
-
             })
-
         })
     })
-
 })
+
+//we are doing nested callback, muliple callbacks are there.. callback hell
+
+

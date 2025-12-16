@@ -1,49 +1,26 @@
-//promise is the object in the javascript that contains 3 states 
-/*
-1) pending State
-2) resolved State(fulfilled)
-3) rejected
-*/
+// promise is the object in the Javascript that contains 3 states
 
-/*
-// Create the promise
+// 1) pending State 
+// 2) resovled state(fulfilled)
+// 3) rejected
+
+// creating the promise
 let giveMePromise = new Promise(function(resolve, reject) {
-    let goMovie = false;
     
-    if (goMovie) {
-        resolve("going to movie");
-    } else {
-        reject("not going to movie");
-    }
-});
+    let goMovie = false; 
 
-// Using the promise
+    if(goMovie){
+        resolve("going to movie")
+    } else {
+        reject("not going to movie")
+    }
+})
+
+// using the promise
 giveMePromise
-    .then(function(result) {
-        console.log(result);
+    .then(function(result){ //.then will be always the resolve state
+        console.log(result)
     })
-    .catch(function(error) {
-        console.log(error);  // Fixed: use 'error' parameter
-    });
-*/
-
-
-// Practice self
-//Create to promise
-let giveMePromise = new Promise(function(resolve, reject) {
-    let goMovie = false;
-
-    if (goMovie) {
-        resolve("going to movie");
-    } else {
-        reject("not going to movie");
-    }
-});
-
-giveMePromise
-.then(function(result) {
-    console.log(result);
-})
-.catch(function(error) {
-    console.log(error);
-})
+    .catch(function(error){
+        console.log(error)
+    })

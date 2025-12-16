@@ -1,76 +1,72 @@
 
-//promise.all
-
+// ===============================
+// Promise.all
 // waits for all promises to resolve
-// if any promise rejects, the whole promise will reject immediately
+// if any promise rejects, the whole promise rejects immediately
 
-//const promise1 = Promise.resolve("order is ready")
+const p1 = new Promise((resolve) => {
+    resolve("Order is ready");
+});
 
-/*
-const promise1 = new Promise((resolve, reject) => {
-    resolve("Order is ready")
-})
+const p2 = Promise.reject("Order is not packed");
+const p3 = Promise.resolve("Order is delivered");
 
-const promise2 = Promise.resolve("order is peaked")
-
-const promise3 = Promise.resolve("order is delivered")
-
-Promise.all([promise1, promise2, promise3])
+Promise.all([p1, p2, p3])
     .then(result => {
-        console.log(result)
+        console.log("Promise.all:", result);
     })
     .catch(err => {
-        console.log(err)
-    })
-
-//----------------
-
-//promise
-//returns the first promise that rejected or resolved
-
-const promise4 = new Promise(resolve =>
-    setTimeout(() => resolve("Order is ready"), 2000))
-
-const promise5 = new Promise(resolve =>
-    setTimeout(() => resolve("Order is not ready"), 1000))
-
-const promise6 = new Promise(resolve =>
-    setTimeout(() => resolve("Order is picked"), 100))
-
-Promise.race([promise4, promise5, promise6])
-    .then(result => console.log(result))
-*/
-
-//promise.allSelected
-
-//waits for all the promise to settle, resolve or 
+        console.log("Promise.all Error:", err);
+    });
 
 
-//Practice self
-const promise1 = new Promise((resolve, reject) => {
-    resolve("Order is ready")
-})
-const promise2 = Promise.resolve("order is peaked")
+// ===============================
+// Promise.race
+// returns the first resolved or rejected promise
 
-const promise3 = Promise.resolve("order is delivered")
+const p4 = new Promise(resolve =>
+    setTimeout(() => resolve("Order is ready"), 2000)
+);
 
-Promise.all([promise1, promise2, promise3])
+const p5 = new Promise(resolve =>
+    setTimeout(() => resolve("Order is not ready"), 1000)
+);
+
+const p6 = new Promise(resolve =>
+    setTimeout(() => resolve("Order is picked"), 100)
+);
+
+Promise.race([p4, p5, p6])
+    .then(result => console.log("Promise.race:", result));
+
+
+// ===============================
+// Promise.allSettled
+// waits for all promises to settle (resolve or reject)
+
+const p7 = Promise.resolve("Order is ready");
+const p8 = Promise.reject("Order is not packed");
+const p9 = Promise.resolve("Order is delivered");
+
+Promise.allSettled([p7, p8, p9])
     .then(result => {
-        console.log(result)
+        console.log("Promise.allSettled:", result);
+    });
+
+
+// ===============================
+// Promise.any
+// returns the first fulfilled promise
+// ignores rejected promises
+
+const p10 = Promise.reject("Order is cancelled");
+const p11 = Promise.reject("Order is not packed");
+const p12 = Promise.resolve("Order is delivered");
+
+Promise.any([p10, p11, p12])
+    .then(result => {
+        console.log("Promise.any:", result);
     })
     .catch(err => {
-        console.log(err)
-    })
-
-
-const promise4 = new Promise(resolve =>
-    setTimeout(() => resolve("Order is ready"), 2000))
-
-const promise5 = new Promise(resolve =>
-    setTimeout(() => resolve("Order is not ready"), 1000))
-
-const promise6 = new Promise(resolve =>
-    setTimeout(() => resolve("Order is peaked"), 100))
-
-Promise.race([promise4, promise5, promise6])
-    .then(result => console.log(result))
+        console.log("Promise.any Error:", err);
+    });

@@ -1,32 +1,22 @@
-
-
-<!--
 <script>
+    function calculate(a, b, venkat) {
+        venkat(a, b)
+    }
 
-function calculate(a, b, callback) {
-    callback(a,b)
-}
+    function add(a, b) {
+        console.log("Add", a + b)
+    }
 
-function add(a, b) {
-    console.log(add, a + b)
-}
+    function sub(a, b) {
+        console.log("Sub", a - b)
+    }
 
-function sub(a, b) {
-    console.log(sub, a - b)
-}
-
-function division(a, b) {
-    console.log(div, a / b)
-}
-
-calculate(10, 30, add)
-calculate(10, 30, sub)
-calculate(10, 30, division)
+    function division(a, b) {
+        console.log("div", a / b)
+    }
 
 
-</script>
--->
-
-<script>
-    
+    calculate(10, 30, add)
+    calculate(10, 30, sub)
+    calculate(10, 30, division)
 </script>

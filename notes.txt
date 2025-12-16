@@ -1,8 +1,5 @@
 new Promise (class)
 
 
-
-
-
-class
+class 
 we have to create the object
